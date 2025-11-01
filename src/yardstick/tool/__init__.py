@@ -4,13 +4,17 @@ from .grype import Grype
 from .plugin import load_plugins
 from .sbom_generator import SBOMGenerator
 from .syft import Syft
+from .trivy_sbom import TrivySBOM
+from .trivy_vuln import TrivyVuln
 from .vulnerability_scanner import VulnerabilityScanner
 
 tools: dict[str, Union[Type[SBOMGenerator], Type[VulnerabilityScanner]]] = {
     # vulnerability scanners
     "grype": Grype,
+    "trivy": TrivyVuln,
     # sbom generators
     "syft": Syft,
+    "trivy-sbom": TrivySBOM,
 }
 
 
